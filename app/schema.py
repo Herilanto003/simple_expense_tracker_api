@@ -1,6 +1,6 @@
 from pydantic import BaseModel, EmailStr
 import uuid
-
+import datetime
 
 class UserSchema(BaseModel):
     name: str
@@ -18,3 +18,16 @@ class UserLoginSchema(BaseModel):
 
 class UserRegisterSchema(UserLoginSchema):
     name: str
+
+
+# Schema for expenses
+class ExpenseSchema(BaseModel):
+    category: str
+    amount: float
+    date: datetime.date
+    pass
+
+class ExpenseReadSchema(ExpenseSchema):
+    id: uuid.UUID
+    pass
+
