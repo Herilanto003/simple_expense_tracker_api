@@ -15,7 +15,7 @@ class Users(SQLModel, table=True):
     )
     name: str
     email: EmailStr
-    passwor: str
+    password: str
 
     expenses: List["Expenses"]=Relationship(back_populates="user")
 
